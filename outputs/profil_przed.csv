@@ -1,0 +1,5 @@
+﻿,typ,braki,braki_procent,unikalne
+MedInc,float64,4,1.79,175
+MedHouseVal,float64,2,0.9,149
+HouseAge,float64,0,0.0,52
+Region,object,2,0.9,4

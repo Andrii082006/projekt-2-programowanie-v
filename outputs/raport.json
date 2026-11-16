@@ -1,0 +1,88 @@
+{
+  "plik": "C:\\Users\\andre\\Downloads\\projekt_2_kamien_milowy_2_POPRAWIONY\\kamien_milowy_2\\data\\demo_housing.csv",
+  "rekordy_przed": 223,
+  "rekordy_po": 220,
+  "duplikaty_przed": 3,
+  "braki_przed": 8,
+  "braki_po": 0,
+  "operacje": [
+    {
+      "operacja": "usuniecie_pelnych_duplikatow",
+      "przed": 223,
+      "po": 220,
+      "dotkniete_rekordy": 3,
+      "parametry": {}
+    },
+    {
+      "operacja": "uzupelnienie_brakow",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 4,
+      "parametry": {
+        "kolumna": "MedInc",
+        "strategia": "median"
+      }
+    },
+    {
+      "operacja": "uzupelnienie_brakow",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 2,
+      "parametry": {
+        "kolumna": "MedHouseVal",
+        "strategia": "median"
+      }
+    },
+    {
+      "operacja": "uzupelnienie_brakow",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 0,
+      "parametry": {
+        "kolumna": "HouseAge",
+        "strategia": "median"
+      }
+    },
+    {
+      "operacja": "uzupelnienie_brakow",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 2,
+      "parametry": {
+        "kolumna": "Region",
+        "strategia": "mode"
+      }
+    },
+    {
+      "operacja": "oznaczenie_odstajacych",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 9,
+      "parametry": {
+        "kolumna": "MedInc",
+        "wspolczynnik": 1.5
+      }
+    }
+  ],
+  "korelacja": {
+    "przed": {
+      "x": "MedInc",
+      "y": "MedHouseVal",
+      "liczba_par": 217,
+      "pearson_r": 0.1972,
+      "uwaga": "Korelacja nie dowodzi związku przyczynowo-skutkowego."
+    },
+    "po": {
+      "x": "MedInc",
+      "y": "MedHouseVal",
+      "liczba_par": 220,
+      "pearson_r": 0.1924,
+      "uwaga": "Korelacja nie dowodzi związku przyczynowo-skutkowego."
+    }
+  },
+  "scatter_zoom": {
+    "gorna_granica_x": 15.0,
+    "uwaga": "Ograniczenie dotyczy tylko wykresu, nie danych ani korelacji."
+  },
+  "wniosek": "Korelacja opisuje współzmienność; nie jest dowodem przyczynowości."
+}

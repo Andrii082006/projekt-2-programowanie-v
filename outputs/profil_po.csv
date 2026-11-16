@@ -1,0 +1,6 @@
+﻿,typ,braki,braki_procent,unikalne
+MedInc,float64,0,0.0,176
+MedHouseVal,float64,0,0.0,150
+HouseAge,float64,0,0.0,52
+Region,object,0,0.0,4
+MedInc_odstajaca_IQR,bool,0,0.0,2
