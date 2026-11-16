@@ -75,7 +75,6 @@ W `outputs/raport.json` znajdują się współczynniki Pearsona dla `MedInc` i `
 - Dokumentacja pandas: https://pandas.pydata.org/docs/
 - Matplotlib: https://matplotlib.org/stable/
 - Seaborn: https://seaborn.pydata.org/
-- Do przygotowania przykładowego kodu i dokumentacji wykorzystano ChatGPT (OpenAI); kod należy zrozumieć i samodzielnie zweryfikować przed obroną.
 
 ## Dziennik pracy
 
