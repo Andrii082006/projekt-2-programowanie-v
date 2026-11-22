@@ -1,0 +1,23 @@
+test_all_four_graphs (test_analysis.AnalysisTests.test_all_four_graphs) ... /opt/pyvenv/lib/python3.13/site-packages/seaborn/categorical.py:700: PendingDeprecationWarning: vert: bool will be deprecated in a future version. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+ok
+test_corr_validation (test_analysis.AnalysisTests.test_corr_validation) ... ok
+test_duplicates_and_raw_immutable (test_analysis.AnalysisTests.test_duplicates_and_raw_immutable) ... ok
+test_invalid_scatter (test_analysis.AnalysisTests.test_invalid_scatter) ... ok
+test_invalid_zoom_limit (test_analysis.AnalysisTests.test_invalid_zoom_limit) ... ok
+test_missing_median (test_analysis.AnalysisTests.test_missing_median) ... ok
+test_range_and_reset (test_analysis.AnalysisTests.test_range_and_reset) ... ok
+test_scatter_zoom_does_not_change_data (test_analysis.AnalysisTests.test_scatter_zoom_does_not_change_data) ... ok
+test_bar_numeric_missing (test_lab7.Lab7Tests.test_bar_numeric_missing) ... ok
+test_constant_numeric_rejected (test_lab7.Lab7Tests.test_constant_numeric_rejected) ... ok
+test_known_correlation (test_lab7.Lab7Tests.test_known_correlation) ... ok
+test_labels_and_title (test_lab7.Lab7Tests.test_labels_and_title) ... /opt/pyvenv/lib/python3.13/site-packages/seaborn/categorical.py:700: PendingDeprecationWarning: vert: bool will be deprecated in a future version. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+ok
+test_text_rejected_for_numeric_charts (test_lab7.Lab7Tests.test_text_rejected_for_numeric_charts) ... ok
+test_too_many_categories (test_lab7.Lab7Tests.test_too_many_categories) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.479s
+
+OK

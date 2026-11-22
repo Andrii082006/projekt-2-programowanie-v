@@ -1,5 +1,5 @@
 {
-  "plik": "C:\\Users\\andre\\Downloads\\projekt_2_kamien_milowy_2_POPRAWIONY\\kamien_milowy_2\\data\\demo_housing.csv",
+  "plik": "demo_housing.csv",
   "rekordy_przed": 223,
   "rekordy_po": 220,
   "duplikaty_przed": 3,
@@ -12,6 +12,18 @@
       "po": 220,
       "dotkniete_rekordy": 3,
       "parametry": {}
+    },
+    {
+      "operacja": "wartosci_poza_zakresem",
+      "przed": 220,
+      "po": 220,
+      "dotkniete_rekordy": 1,
+      "parametry": {
+        "kolumna": "HouseAge",
+        "minimum": 1.0,
+        "maximum": 52.0,
+        "akcja": "nan"
+      }
     },
     {
       "operacja": "uzupelnienie_brakow",
@@ -37,7 +49,7 @@
       "operacja": "uzupelnienie_brakow",
       "przed": 220,
       "po": 220,
-      "dotkniete_rekordy": 0,
+      "dotkniete_rekordy": 1,
       "parametry": {
         "kolumna": "HouseAge",
         "strategia": "median"

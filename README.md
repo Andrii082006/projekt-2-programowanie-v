@@ -79,3 +79,13 @@ W `outputs/raport.json` znajdują się współczynniki Pearsona dla `MedInc` i `
 ## Dziennik pracy
 
 - 2026-11-16: przygotowano samodzielny skrypt lab. 7, cztery typy wykresów, zestaw przed/po, korelację, przykładowy CSV, testy i README.
+- 2026-11-22: rozszerzono walidację wykresów, podpisy i testy (14 przypadków); dodano raport Lab. 7.
+
+## Odtworzenie wyników oddawanych na Lab. 7
+
+```bash
+python analysis.py --csv data/demo_housing.csv --range-column HouseAge --min 1 --max 52
+python -m unittest discover -s tests -v
+```
+
+Wyniki opisano w `RAPORT_LAB7.md`, a zapis testów znajduje się w `TESTY_LAB7.txt`. Dla innego CSV wybierz odpowiednie kolumny i reguły; np. jeśli nie ma Region, wybierz kolumnę o maksymalnie 25 różnych wartościach (może być dyskretną kolumną liczbową).

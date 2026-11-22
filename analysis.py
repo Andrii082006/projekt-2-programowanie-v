@@ -160,12 +160,19 @@ def make_figure(df: pd.DataFrame, kind: str, x: str, y: str | None = None,
         _require_numeric(df, y)
         if x == y:
             raise ValueError('Dla scatter wybierz dwie różne kolumny.')
+    if kind in ('histogram', 'box', 'scatter'):
+        for column in ([x, y] if kind == 'scatter' else [x]):
+            values = df[column].replace([np.inf, -np.inf], np.nan).dropna()
+            if values.nunique() < 2:
+                raise ValueError(f'Kolumna {column} musi mieć co najmniej dwie różne skończone wartości.')
+    if kind == 'bar' and df[x].nunique(dropna=True) == 0:
+        raise ValueError('Brak kategorii do wyświetlenia.')
     if kind == 'bar' and (df[x].nunique(dropna=True) > 25):
         raise ValueError('Wykres słupkowy: zbyt wiele kategorii (maksymalnie 25).')
     fig = Figure(figsize=(8, 5), dpi=120)
     ax = fig.subplots()
     if kind == 'histogram':
-        sns.histplot(data=df, x=x, bins='auto', ax=ax, edgecolor='white', color='#4C78A8')
+        sns.histplot(data=df[x].replace([np.inf, -np.inf], np.nan).dropna(), bins='auto', ax=ax, edgecolor='white', color='#4C78A8')
         ax.set(xlabel=x, ylabel='Liczba rekordów')
     elif kind == 'scatter':
         plot_df = df[[x, y]].replace([np.inf, -np.inf], np.nan).dropna()
@@ -181,10 +188,10 @@ def make_figure(df: pd.DataFrame, kind: str, x: str, y: str | None = None,
                      f'Widok powiększony: {excluded} punkt(ów) poza prawą krawędzią osi X; dane zachowane.',
                      ha='center', va='bottom', fontsize=8, color='#555555')
     elif kind == 'box':
-        sns.boxplot(data=df, y=x, ax=ax)
-        ax.set(xlabel='', ylabel=x)
+        sns.boxplot(y=df[x].replace([np.inf, -np.inf], np.nan).dropna(), ax=ax)
+        ax.set(xlabel='Rozkład wartości', ylabel=x)
     elif kind == 'bar':
-        counts = df[x].fillna('(brak)').astype(str).value_counts()
+        counts = df[x].astype('string').fillna('(brak)').value_counts()
         if counts.empty:
             raise ValueError('Brak kategorii do wyświetlenia.')
         sns.barplot(x=counts.index.tolist(), y=counts.values, ax=ax, color='#4C78A8')
@@ -242,8 +249,9 @@ def run(input_csv: Path, output_dir: Path, x: str, y: str, category: str,
             ('box', x, None), ('bar', category, None),
         ]:
             fig = make_figure(frame, kind, col_x, col_y,
-                              f'{kind.title()} — {name} czyszczeniem' if name == 'przed'
-                              else f'{kind.title()} — po czyszczeniu')
+                              f'{ {"histogram": "Histogram", "scatter": "Wykres punktowy", "box": "Wykres pudełkowy", "bar": "Wykres słupkowy"}[kind]}: {col_x}'
+                              + (f' i {col_y}' if col_y else '')
+                              + (' — przed czyszczeniem' if name == 'przed' else ' — po czyszczeniu'))
             fig.savefig(output_dir / f'{kind}_{name}.png', dpi=140)
             if kind == 'scatter':
                 zoom_fig = make_figure(frame, kind, col_x, col_y,
@@ -251,7 +259,7 @@ def run(input_csv: Path, output_dir: Path, x: str, y: str, category: str,
                                        x_max=scatter_xmax)
                 zoom_fig.savefig(output_dir / f'scatter_zoom_{name}.png', dpi=140)
         all_correlations[name] = correlation_report(frame, x, y)
-    report = {'plik': str(input_csv), 'rekordy_przed': len(raw), 'rekordy_po': len(clean),
+    report = {'plik': input_csv.name, 'rekordy_przed': len(raw), 'rekordy_po': len(clean),
               'duplikaty_przed': int(raw.duplicated().sum()),
               'braki_przed': int(raw.isna().sum().sum()),
               'braki_po': int(clean.isna().sum().sum()),
