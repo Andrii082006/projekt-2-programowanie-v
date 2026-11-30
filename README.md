@@ -89,3 +89,36 @@ python -m unittest discover -s tests -v
 ```
 
 Wyniki opisano w `RAPORT_LAB7.md`, a zapis testów znajduje się w `TESTY_LAB7.txt`. Dla innego CSV wybierz odpowiednie kolumny i reguły; np. jeśli nie ma Region, wybierz kolumnę o maksymalnie 25 różnych wartościach (może być dyskretną kolumną liczbową).
+
+## Kamien milowy 3 - Laboratorium 8
+
+Dodano interfejs graficzny w Tkinter/ttk (gui.py).
+
+Funkcjonalnosci:
+- wczytywanie plikow CSV z przecinkiem lub srednikiem,
+- kontrolowana obsluga bledow odczytu,
+- podglad pierwszych 200 rekordow,
+- profil kolumn: typy, braki, procent brakow i unikalne wartosci,
+- wyswietlanie liczby rekordow, kolumn i duplikatow,
+- wybor kolumn i rodzaju wykresu,
+- walidacja wyboru kolumn liczbowych,
+- usuwanie pelnych duplikatow,
+- uzupelnianie brakow,
+- przywracanie danych surowych,
+- przechowywanie stanu w obiekcie DataSession.
+
+Uruchomienie:
+    python -m pip install -r requirements.txt
+    python gui.py
+
+Testy:
+    python -m unittest discover -s tests -v
+
+GUI wykorzystuje logike z analysis.py.
+Wizualizacja wykresow w oknie i eksport przez GUI
+sa przewidziane na laboratorium 9.
+
+Dane demo_housing.csv sa syntetyczne, a nie
+oficjalnym zbiorem przekazanym przez prowadzaca.
+
+Przy przygotowaniu kodu wykorzystano ChatGPT (OpenAI).
