@@ -9,6 +9,7 @@ from pathlib import Path
 import argparse
 import json
 import math
+from datetime import datetime
 
 import matplotlib
 matplotlib.use('Agg')  # wykresy również bez uruchomionego okna GUI
@@ -41,15 +42,20 @@ class DataSession:
 
     def profile(self, which: str = 'current') -> pd.DataFrame:
         df = self.raw if which == 'raw' else self.current
-        return pd.DataFrame({
+        numeric = df.select_dtypes(include='number')
+        stats = numeric.agg(['mean', 'median', 'std', 'min', 'max']).T if not numeric.empty else pd.DataFrame()
+        profile = pd.DataFrame({
             'typ': df.dtypes.astype(str),
             'braki': df.isna().sum(),
             'braki_procent': (df.isna().mean() * 100).round(2),
             'unikalne': df.nunique(dropna=True),
         })
+        for name in ('mean', 'median', 'std', 'min', 'max'):
+            profile[name] = stats[name].reindex(profile.index).round(3) if name in stats else float('nan')
+        return profile
 
     def _record(self, operation: str, before: int, affected: int, **params) -> None:
-        self.audit_log.append({'operacja': operation, 'przed': before,
+        self.audit_log.append({'czas': datetime.now().isoformat(timespec='seconds'), 'operacja': operation, 'przed': before,
                                'po': len(self.current), 'dotkniete_rekordy': int(affected),
                                'parametry': params})
 
